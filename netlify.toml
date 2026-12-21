@@ -1,0 +1,22 @@
+# Sitio estático puro (sin build). Si lo integras en Astro, cambia publish a "dist" y añade build command.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# SPA no aplica; se deja por si añades 404.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
